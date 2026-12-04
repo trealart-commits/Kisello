@@ -43,9 +43,9 @@ hero.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListen
   updateHeroPlayback();
 }));
 heroToggle.addEventListener('click',()=>{heroPaused=!heroPaused;updateHeroPlayback();});
-heroControls.addEventListener('mouseenter',()=>{heroInteracting=true;updateHeroPlayback();});
-heroControls.addEventListener('mouseleave',()=>{heroInteracting=false;updateHeroPlayback();});
-heroControls.addEventListener('focusin',()=>{heroInteracting=true;updateHeroPlayback();});
+heroControls.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){heroInteracting=true;updateHeroPlayback();}});
+heroControls.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'){heroInteracting=false;updateHeroPlayback();}});
+heroControls.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible')){heroInteracting=true;updateHeroPlayback();}});
 heroControls.addEventListener('focusout',event=>{
   if(!heroControls.contains(event.relatedTarget)){heroInteracting=false;updateHeroPlayback();}
 });

@@ -90,7 +90,8 @@ function setSeason(key, focus = false) {
   data.items.forEach((item,i)=>{const row=document.createElement('div');row.className='season-item';const number=document.createElement('span');number.textContent='0'+(i+1);const text=document.createElement('span');text.textContent=item;row.append(number,text);list.append(row);});
 }
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>setSeason(tab.dataset.season));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%4;if(e.key==='ArrowLeft')next=(i+3)%4;if(e.key==='Home')next=0;if(e.key==='End')next=3;if(next!==undefined){e.preventDefault();setSeason(tabs[next].dataset.season,true);}});});
-setSeason('autumn');
+const calendarMonth=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Moscow',month:'numeric'}).format(new Date()));
+setSeason(['winter','spring','summer','autumn'][Math.floor(calendarMonth/3)%4]);
 const services=['Консультация','День садовника','Обрезка деревьев и кустарников','Обрезка хвойных и ниваки','Комплексный уход','Обновление сада','Посадки и подбор растений','Обработки и лечение растений','Спил и расчистка','Автополив и благоустройство','Другая задача'];
 const choices=document.getElementById('service-choices');const form=document.getElementById('request-form');
 services.forEach(service=>{const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.name='service';input.value=service;label.append(input,document.createTextNode(service));choices.append(label);});

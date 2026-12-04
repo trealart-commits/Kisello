@@ -1,10 +1,10 @@
+const previewLabel=document.querySelector('.preview-label');
 const updateMobileTopHeight=()=>{
-  const height=document.querySelector('.header').getBoundingClientRect().height+document.querySelector('.preview-label').getBoundingClientRect().height;
+  const height=previewLabel.getBoundingClientRect().height;
   document.documentElement.style.setProperty('--mobile-top-height',`${height}px`);
 };
 const topObserver=new ResizeObserver(updateMobileTopHeight);
-topObserver.observe(document.querySelector('.header'));
-topObserver.observe(document.querySelector('.preview-label'));
+topObserver.observe(previewLabel);
 updateMobileTopHeight();
 
 const hero=document.getElementById('home');
@@ -18,24 +18,40 @@ let heroVisible=true;
 let heroInteracting=false;
 let heroTimer;
 let heroTransition=0;
+const advanceHero=()=>setHeroSlide((heroIndex+1)%heroSlides.length);
 function updateHeroPlayback(){
   clearInterval(heroTimer);
   heroToggle.setAttribute('aria-label',heroPaused?'Продолжить смену фотографий':'Приостановить смену фотографий');
   heroToggle.title=heroToggle.getAttribute('aria-label');
   heroToggle.firstElementChild.textContent=heroPaused?'▶':'Ⅱ';
-  if(!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden){
-    heroTimer=setInterval(()=>setHeroSlide((heroIndex+1)%heroSlides.length),6000);
-  }
+  const current=heroSlides[heroIndex];
+  const playing=!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden;
+  if(current instanceof HTMLVideoElement){
+    if(!playing){current.pause();return;}
+    current.play().catch(()=>{
+      if(current===heroSlides[heroIndex]&&!heroPaused&&!heroInteracting&&heroVisible&&!document.hidden)advanceHero();
+    });
+  }else if(playing)heroTimer=setInterval(advanceHero,6000);
 }
 async function setHeroSlide(index){
   const request=++heroTransition;
   const next=heroSlides[index];
-  try{await next.decode();}catch{return;}
+  if(next instanceof HTMLImageElement){
+    try{await next.decode();}catch{return;}
+  }
   if(request!==heroTransition)return;
+  const previous=heroSlides[heroIndex];
+  if(previous!==next&&previous instanceof HTMLVideoElement){previous.pause();previous.currentTime=0;}
   heroIndex=index;
   heroSlides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
   hero.querySelectorAll('[data-hero-slide]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  updateHeroPlayback();
 }
+heroSlides.filter(slide=>slide instanceof HTMLVideoElement).forEach(video=>{
+  video.muted=true;
+  video.playsInline=true;
+  video.addEventListener('ended',()=>{if(video===heroSlides[heroIndex]&&!heroPaused)advanceHero();});
+});
 heroControls.hidden=false;
 hero.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>{
   heroPaused=true;

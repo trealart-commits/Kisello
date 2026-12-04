@@ -8,17 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204-nav-media">
-  <script src="app.js?v=20261204-nav-media" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261204-sticky-header">
+  <script src="app.js?v=20261204-sticky-header" defer></script>
 </head>
 <body>
   <div class="preview-label">Прототип для обсуждения · заявки не отправляются</div>
+  <header class="site-header">
+    <div class="wrap navigation-contact">
+      <a class="navigation-brand" href="#home" aria-label="Kisello.pro, в начало">kisello.pro</a>
+      <a href="tel:+79115357111">+7 911 535-71-11</a>
+    </div>
+  </header>
   <main>
     <section class="hero" id="home">
       <div class="hero-media" data-hero-media="slideshow">
         <img class="hero-image is-active" src="assets/hero-japanese-garden.jpg" alt="Сосна, камни и цветущие растения в японском саду" fetchpriority="high" style="--desktop-position:50% 50%;--mobile-position:52% 50%">
         <img class="hero-image" src="assets/hero-spruce.jpg" alt="Сформированная ель в каменистой композиции" decoding="async" style="--desktop-position:50% 50%;--mobile-position:50% 50%">
-        <video class="hero-image" src="assets/hero-garden.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+        <video class="hero-image" src="assets/hero-garden-trimmed.mp4" muted playsinline preload="none" aria-hidden="true"></video>
         <img class="hero-image" src="assets/hero-dana.jpg" alt="Сад камней Дана Центра на фоне крымских гор" decoding="async" style="--desktop-position:50% 55%;--mobile-position:64% 50%">
       </div>
       <div class="hero-copy">
@@ -36,10 +42,6 @@
       </div>
     </section>
     <nav id="navigation" class="section-navigation" aria-label="Основная навигация">
-      <div class="wrap navigation-contact">
-        <a class="navigation-brand" href="#home" aria-label="Kisello.pro, в начало">kisello.pro</a>
-        <a href="tel:+79115357111">+7 911 535-71-11</a>
-      </div>
       <div class="wrap section-navigation-links">
         <a href="#works">Примеры работ</a><a href="#services">Услуги и стоимость</a><a href="#journal">Блог</a><a href="#about">Про нас</a><a href="#contacts">Контакты</a>
       </div>

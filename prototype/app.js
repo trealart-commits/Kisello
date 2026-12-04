@@ -1,7 +1,7 @@
 const previewLabel=document.querySelector('.preview-label');
 const updateMobileTopHeight=()=>{
   const height=previewLabel.getBoundingClientRect().height;
-  document.documentElement.style.setProperty('--mobile-top-height',`${height}px`);
+  document.documentElement.style.setProperty('--preview-height',`${height}px`);
 };
 const topObserver=new ResizeObserver(updateMobileTopHeight);
 topObserver.observe(previewLabel);

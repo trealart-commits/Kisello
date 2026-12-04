@@ -54,9 +54,10 @@ heroSlides.filter(slide=>slide instanceof HTMLVideoElement).forEach(video=>{
 });
 heroControls.hidden=false;
 hero.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>{
-  heroPaused=true;
-  setHeroSlide(Number(button.dataset.heroSlide));
-  updateHeroPlayback();
+  const index=Number(button.dataset.heroSlide);
+  heroPaused=!(heroSlides[index] instanceof HTMLVideoElement);
+  if(!heroPaused)heroInteracting=false;
+  setHeroSlide(index);
 }));
 heroToggle.addEventListener('click',()=>{heroPaused=!heroPaused;updateHeroPlayback();});
 heroControls.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){heroInteracting=true;updateHeroPlayback();}});

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206-request-dialog">
+  <link rel="stylesheet" href="styles.css?v=20261206-request-design">
   <script src="app.js?v=20261206-request-dialog" defer></script>
 </head>
 <body>
@@ -111,16 +111,18 @@
 
     <dialog class="quick-request" id="quick-request" aria-labelledby="quick-request-title">
       <div class="quick-request-heading">
-        <h2 id="quick-request-title">Свяжемся с вами</h2>
+        <h2 id="quick-request-title">Оставьте заявку</h2>
         <button type="button" id="quick-request-close" aria-label="Закрыть">×</button>
       </div>
       <form id="quick-request-form">
+        <p class="quick-request-intro">Оставьте свои контакты, и мы свяжемся с вами, чтобы обсудить ваш запрос.</p>
         <div class="form-grid">
-          <label>Имя<input type="text" required autocomplete="given-name" maxlength="100"></label>
-          <label>Телефон<input type="tel" required autocomplete="tel" maxlength="32"></label>
+          <label>Имя<input type="text" required autocomplete="given-name" maxlength="100" placeholder="Ваше имя"></label>
+          <label>Телефон<input type="tel" required autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__"></label>
         </div>
-        <button class="button" type="submit">Отправить заявку</button>
-        <a class="text-link" href="tel:+79115357111">Позвонить</a>
+        <label class="quick-request-consent"><input type="checkbox" required> Даю согласие на обработку персональных данных</label>
+        <button class="button submit-button" type="submit">Отправить заявку</button>
+        <p class="quick-request-call">Предпочитаете поговорить лично? <a class="text-link" href="tel:+79115357111">Позвонить</a></p>
         <p class="demo-note" id="quick-request-status" role="status">В прототипе отправка пока не подключена.</p>
       </form>
     </dialog>

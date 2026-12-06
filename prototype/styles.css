@@ -128,8 +128,8 @@ details>summary::after,details[open]>summary::after{content:'';flex:0 0 auto;wid
 details[open]>summary::after{transform:rotate(180deg)}
 details>summary:hover,details>summary:focus-visible{color:var(--plum);text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
-  details[open]>*:not(summary){animation:disclosure-enter .72s cubic-bezier(.22,1,.36,1) both}
-  @keyframes disclosure-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+  details:not([open])>summary::after{animation:disclosure-nudge 5s ease-in-out 1s infinite}
+  @keyframes disclosure-nudge{0%,32%,100%{transform:translateY(0)}16%{transform:translateY(3px)}}
 }
 .project details .project-photo-pair:last-child{margin-bottom:20px}
 .about-copy .about-mission{line-height:1.4}

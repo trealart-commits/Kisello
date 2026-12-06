@@ -124,11 +124,12 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 @media(min-width:541px){.price-row{grid-template-columns:1.3fr 1.1fr .65fr auto}.price-request{padding-inline:14px}}
 @media(max-width:540px){.price-row>.price-request{grid-column:1/-1}}
 summary{justify-content:flex-start;align-items:center;gap:10px}
-details>summary::after,details[open]>summary::after{content:'';flex:0 0 auto;width:10px;height:7px;background:var(--plum);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .2s ease}
+details>summary::after,details[open]>summary::after{content:'';flex:0 0 auto;width:10px;height:7px;background:var(--plum);clip-path:polygon(0 0,100% 0,50% 100%)}
 details[open]>summary::after{transform:rotate(180deg)}
 details>summary:hover,details>summary:focus-visible{color:var(--plum);text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
-  details:not([open])>summary:hover::after,details:not([open])>summary:focus-visible::after{transform:translateY(3px)}
+  details[open]>*:not(summary){animation:disclosure-enter .72s cubic-bezier(.22,1,.36,1) both}
+  @keyframes disclosure-enter{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 }
 .project details .project-photo-pair:last-child{margin-bottom:20px}
 .about-copy .about-mission{line-height:1.4}

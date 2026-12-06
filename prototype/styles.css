@@ -98,7 +98,10 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 .project>p+p{margin-top:-4px}
 .project>p+.project-photo-pair,.project>p+img,.project>p+.compare-cover{margin-top:20px}
 .project>details{margin-top:16px}
-.project details h4{font:500 var(--text-base)/1.4 var(--sans);margin:24px 0 12px}
+.project-extra h4{font:500 var(--text-base)/1.4 var(--sans);margin:24px 0 12px}
+.project-extra{margin-top:24px;border-top:1px solid var(--line)}
+summary{justify-content:flex-start;align-items:center;gap:10px}
+summary::after{flex:0 0 auto}
 .project details .project-photo-pair:last-child{margin-bottom:20px}
 .about-copy .about-mission{line-height:1.4}
 .order-steps-heading{margin:48px 0 0}

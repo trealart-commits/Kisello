@@ -128,8 +128,8 @@ details>summary::after,details[open]>summary::after{content:'';flex:0 0 auto;wid
 details[open]>summary::after{transform:rotate(180deg)}
 details>summary:hover,details>summary:focus-visible{color:var(--plum);text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
-  details:not([open])>summary::after{animation:disclosure-nudge 5s ease-in-out 1s infinite}
-  @keyframes disclosure-nudge{0%,29%,100%{transform:translateY(0)}14.5%{transform:translateY(3px)}}
+  details:not([open])>summary::after{animation:disclosure-nudge 4.5s ease-in-out 1s infinite}
+  @keyframes disclosure-nudge{0%,35.56%,100%{transform:translateY(0)}17.78%{transform:translateY(3px)}}
   details[open]>*:not(summary){animation:disclosure-enter .72s ease-out}
   @keyframes disclosure-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 }

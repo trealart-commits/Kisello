@@ -1,4 +1,14 @@
 const previewLabel=document.querySelector('.preview-label');
+const quickRequest=document.getElementById('quick-request-form');
+const quickPhone=quickRequest.querySelector('[type=tel]');
+quickPhone.addEventListener('input',()=>{
+  const count=quickPhone.value.replace(/\D/g,'').length;
+  quickPhone.setCustomValidity(count>=10&&count<=15?'':'Укажите телефон: от 10 до 15 цифр.');
+});
+quickRequest.addEventListener('submit',event=>{
+  event.preventDefault();
+  document.getElementById('quick-request-status').textContent='Заявка не отправлена: в прототипе отправка пока не подключена.';
+});
 const updateMobileTopHeight=()=>{
   const height=previewLabel.getBoundingClientRect().height;
   document.documentElement.style.setProperty('--preview-height',`${height}px`);

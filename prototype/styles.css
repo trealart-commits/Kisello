@@ -100,6 +100,11 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 .project>details{margin-top:16px}
 .project-extra h4{font:500 var(--text-base)/1.4 var(--sans);margin:24px 0 12px}
 .project-extra{margin-top:24px;border-top:1px solid var(--line)}
+.quick-request form{max-width:580px}
+.quick-request .demo-note{margin:16px 0 0}
+.price-request{text-align:center;justify-self:start}
+@media(min-width:541px){.price-row{grid-template-columns:1.3fr 1.1fr .65fr auto}.price-request{padding-inline:14px}}
+@media(max-width:540px){.price-row>.price-request{grid-column:1/-1}}
 summary{justify-content:flex-start;align-items:center;gap:10px}
 summary::after{flex:0 0 auto}
 .project details .project-photo-pair:last-child{margin-bottom:20px}

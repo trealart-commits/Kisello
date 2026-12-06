@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206-short-request">
-  <script src="app.js?v=20261206-short-request" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261206-request-dialog">
+  <script src="app.js?v=20261206-request-dialog" defer></script>
 </head>
 <body>
   <div class="preview-label">Прототип для обсуждения · заявки не отправляются</div>
@@ -109,8 +109,11 @@
       <details class="service-details"><summary>Другие работы с индивидуальным расчётом</summary><div><p>Спил деревьев, благоустройство, расчистка участков, проектирование автополива, сезонные обработки и ландшафтный дизайн.</p><a class="text-link" href="#quick-request">Отправить заявку</a></div></details>
     </section>
 
-    <section class="wrap section quick-request" id="quick-request">
-      <h2>Свяжемся с вами</h2>
+    <dialog class="quick-request" id="quick-request" aria-labelledby="quick-request-title">
+      <div class="quick-request-heading">
+        <h2 id="quick-request-title">Свяжемся с вами</h2>
+        <button type="button" id="quick-request-close" aria-label="Закрыть">×</button>
+      </div>
       <form id="quick-request-form">
         <div class="form-grid">
           <label>Имя<input type="text" required autocomplete="given-name" maxlength="100"></label>
@@ -120,7 +123,7 @@
         <a class="text-link" href="tel:+79115357111">Позвонить</a>
         <p class="demo-note" id="quick-request-status" role="status">В прототипе отправка пока не подключена.</p>
       </form>
-    </section>
+    </dialog>
 
     <section class="works-band" id="works">
       <div class="wrap section">

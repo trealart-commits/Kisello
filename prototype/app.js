@@ -1,5 +1,19 @@
 const previewLabel=document.querySelector('.preview-label');
 const quickRequest=document.getElementById('quick-request-form');
+const quickDialog=document.getElementById('quick-request');
+document.querySelectorAll('a[href="#quick-request"]').forEach(link=>{
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    quickDialog.showModal();
+  });
+});
+document.getElementById('quick-request-close').addEventListener('click',()=>quickDialog.close());
+quickDialog.addEventListener('click',event=>{
+  if(event.target!==quickDialog)return;
+  const rect=quickDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)quickDialog.close();
+});
 const quickPhone=quickRequest.querySelector('[type=tel]');
 quickPhone.addEventListener('input',()=>{
   const count=quickPhone.value.replace(/\D/g,'').length;

@@ -81,7 +81,6 @@
   .section-navigation{width:100%;max-width:none;height:100px;margin:-100px 0 0;border:0;border-radius:0;box-shadow:none}
   .section-navigation-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:44px 44px;height:100px;gap:0;padding:6px 16px}
   .section-navigation a{grid-column:span 2;padding:8px 4px;font-size:var(--text-xs);height:44px;min-width:0}
-  .section-navigation a:nth-child(-n+2){grid-column:span 3}
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.section-navigation{background:rgba(248,251,245,.64)}}
 @media(max-width:600px){
@@ -100,6 +99,9 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 .project>details{margin-top:16px}
 .project-extra h4{font:500 var(--text-base)/1.4 var(--sans);margin:24px 0 12px}
 .project-extra{margin-top:24px;border-top:1px solid var(--line)}
+.inner-page .section-navigation{margin-top:0}
+.inner-page .section-navigation a[aria-current=page]{color:var(--plum);border-bottom-color:currentColor}
+.inner-page h1{font-size:var(--text-heading)}
 .season-content .button{margin-top:4px;font-size:var(--text-base)}
 @media(min-width:801px){
   .price>span,.fineprint{font-size:var(--text-base);line-height:1.55}

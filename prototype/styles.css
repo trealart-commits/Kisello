@@ -102,6 +102,9 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 .inner-page .section-navigation{margin-top:0}
 .inner-page .section-navigation a[aria-current=page]{color:var(--plum);border-bottom-color:currentColor}
 .inner-page h1{font-size:var(--text-heading)}
+.workshop-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px;max-width:880px}
+.workshop-gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+@media(max-width:540px){.workshop-gallery{gap:8px}}
 .portfolio-collage{display:block;columns:4;column-gap:16px}
 .collage-tile{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 16px;padding:0;background:transparent;color:var(--ink);text-align:left}
 .collage-media{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--soft)}

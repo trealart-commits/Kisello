@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207-pages">
-  <script src="gallery.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261212-collage">
+  <script src="gallery.js?v=20261212-collage" defer></script>
 </head>
 <body class="inner-page">
   <nav class="section-navigation" aria-label="Основная навигация">
@@ -98,17 +98,13 @@
       </div>
     </section>
   </main>
-  <dialog id="photo-dialog" class="photo-dialog" aria-label="Просмотр фотографий">
-    <div class="photo-toolbar">
-      <span id="photo-counter" aria-live="polite"></span>
-      <button type="button" id="photo-close" aria-label="Закрыть фотографию" title="Закрыть">×</button>
+  <dialog id="photo-dialog" class="portfolio-comparison" aria-labelledby="comparison-title">
+    <div class="quick-request-heading">
+      <h2 id="comparison-title"></h2>
+      <button type="button" aria-label="Закрыть">×</button>
     </div>
-    <img id="photo-large" alt="">
-    <div class="photo-navigation">
-      <button type="button" id="photo-prev" aria-label="Предыдущая фотография" title="Предыдущая фотография">←</button>
-      <p id="photo-caption" aria-live="polite"></p>
-      <button type="button" id="photo-next" aria-label="Следующая фотография" title="Следующая фотография">→</button>
-    </div>
+    <p class="comparison-description"></p>
+    <div class="project-photo-pair"></div>
   </dialog>
 </body>
 </html>

@@ -102,6 +102,19 @@ main p:last-child:not(.eyebrow):not(.fineprint):not(.demo-note){margin-bottom:0}
 .inner-page .section-navigation{margin-top:0}
 .inner-page .section-navigation a[aria-current=page]{color:var(--plum);border-bottom-color:currentColor}
 .inner-page h1{font-size:var(--text-heading)}
+.portfolio-collage{display:block;columns:4;column-gap:16px}
+.collage-tile{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 16px;padding:0;background:transparent;color:var(--ink);text-align:left}
+.collage-media{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--soft)}
+.collage-media img{width:100%;height:auto}
+.collage-media .collage-before{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0}
+.collage-badge{position:absolute;bottom:6px;left:6px;padding:3px 6px;background:#172820e6;color:#fff;border-radius:3px;font-size:var(--text-xs)}
+.collage-caption{display:block;padding:6px 0;font-size:var(--text-sm)}
+@media(hover:hover) and (pointer:fine){.collage-tile:hover .collage-before{opacity:1}}
+.portfolio-comparison{width:min(980px,calc(100% - 24px));max-height:90svh;overflow:auto;background:#fff}
+.portfolio-comparison .project-photo-pair{max-width:none}
+.portfolio-comparison .project-photo-pair img{max-height:55svh;object-fit:contain}
+@media(max-width:900px){.portfolio-collage{columns:3}}
+@media(max-width:600px){.portfolio-collage{columns:2;column-gap:10px}.collage-tile{margin-bottom:10px}}
 .season-content .button{margin-top:4px;font-size:var(--text-base)}
 @media(min-width:801px){
   .price>span,.fineprint{font-size:var(--text-base);line-height:1.55}

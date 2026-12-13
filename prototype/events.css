@@ -122,3 +122,26 @@ html:has(.viewer[open]){overflow:hidden}
   .story h1{margin:2vw 0}
   #story p{line-height:1.15}
 }
+
+.announcement{
+  display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas:"poster heading" "poster copy";grid-template-rows:auto auto;
+  column-gap:clamp(32px,5vw,84px);row-gap:20px;
+  width:92.2%;max-width:1240px;margin:auto;padding:clamp(32px,4vw,72px) 0;
+  border-top:1px solid var(--line)
+}
+.announcement header{grid-area:heading;align-self:end}
+.announcement-date{color:var(--plum);font-size:var(--text-base);font-weight:500}
+.announcement h2{font-size:var(--text-heading);margin:14px 0 12px;text-wrap:balance}
+.venue{font-size:var(--text-base);font-weight:500}
+.announcement-copy{grid-area:copy;max-width:60ch}
+.announcement-copy a,.poster span{color:var(--plum);text-decoration:underline;text-underline-offset:.22em}
+.announcement-copy .fineprint{font-size:var(--text-sm);color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:20px 0 0}
+.poster{grid-area:poster;align-self:center;display:block;cursor:zoom-in}
+.poster img{width:100%;height:auto;border-radius:10px}
+.poster span{display:inline-block;margin-top:12px;font-size:var(--text-sm)}
+@media(max-width:760px){
+  .announcement{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"heading" "poster" "copy";width:92%}
+  .announcement h2{font-size:var(--text-xl)}
+  .poster{max-width:460px;justify-self:center}
+}

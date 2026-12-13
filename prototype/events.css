@@ -1,0 +1,42 @@
+.event-lead{background:#f7f6ef}
+.event-layout{
+  display:grid;
+  grid-template-columns:minmax(0,clamp(310px,37svh,410px)) minmax(0,560px);
+  grid-template-areas:"film heading" "film story" "film letter";
+  align-content:center;
+  justify-content:center;
+  grid-template-rows:auto auto auto;
+  column-gap:clamp(36px,7vw,112px);
+  row-gap:28px;
+  padding-block:clamp(32px,5vh,68px);
+}
+.event-film{grid-area:film;align-self:center;width:100%;height:auto;aspect-ratio:9/16;border-radius:8px;background:var(--ink)}
+.event-heading{grid-area:heading;align-self:end;display:flex;align-items:center;gap:16px;color:var(--plum)}
+.inner-page .event-heading h1,.event-heading>span{font:500 13px/1.5 var(--sans);margin:0}
+.event-heading h1{text-transform:uppercase;letter-spacing:.08em}
+.event-heading h1::after{content:"";display:inline-block;vertical-align:middle;width:36px;height:1px;background:currentColor;margin-left:16px}
+.event-story{grid-area:story}
+.event-story h2{font-size:clamp(32px,3.5vw,50px);line-height:1.15;margin-bottom:20px;text-wrap:balance}
+.event-story p{max-width:52ch;margin:0;line-height:1.65}
+.event-letter{grid-area:letter;align-self:start;border-top:1px solid #d9d8cc;padding-top:24px;display:flex;align-items:center;gap:28px;font:400 20px/1.4 var(--serif)}
+.event-letter img{width:100px;height:auto;box-shadow:0 5px 15px #42322524;transform:rotate(-3deg)}
+.event-letter>span{max-width:16em}
+.event-letter .text-link{display:block;width:fit-content;margin-top:14px;font-family:var(--sans)}
+.event-letter:hover .text-link{color:var(--ink)}
+.workshop-gallery{max-width:none}
+@media(max-width:850px){
+  .event-layout{column-gap:28px;row-gap:18px;grid-template-columns:40% 1fr;grid-template-rows:auto auto auto}
+  .event-letter{gap:18px;font-size:17px;padding-top:18px}
+  .event-letter img{width:76px}
+  .event-heading{gap:10px}
+  .event-heading h1::after{width:16px;margin-left:10px}
+}
+@media(max-width:700px){
+  .event-layout{grid-template-columns:minmax(0,480px);grid-template-areas:"heading" "film" "letter" "story";padding-block:22px 40px;row-gap:22px}
+  .event-heading{justify-content:space-between;flex-wrap:wrap}
+  .event-heading h1::after{display:none}
+  .event-film{justify-self:center;max-width:clamp(224px,32svh,340px)}
+  .event-letter{border-top:0;border-bottom:1px solid var(--line);padding:0 4px 22px;justify-content:center}
+  .event-letter .text-link{margin-top:8px}
+  .event-story h2{font-size:28px;margin-bottom:14px}
+}

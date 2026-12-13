@@ -1,10 +1,5 @@
-body{background:#faf8f3;--plum:#76364e}
-.inner-page .section-navigation{background:#f8f6f0}
-@media(min-width:761px){
-  .section-navigation,.section-navigation-links{height:clamp(54px,4.17vw,80px)}
-  .section-navigation-links{max-width:none;width:88%;padding:0}
-  .section-navigation a{font-size:1.35vw;text-transform:none;letter-spacing:-.02em;height:85%;padding:0 1vw;border-width:3px}
-}
+body{background:#faf8f3}
+main,.viewer{--plum:#76364e}
 /* The plate has 65px of sky margin and a stage edge at y=535 on a 1536px canvas. */
 .conference{
   position:relative;height:41.34vw;background:#f5f2ec url(assets/album/stage.webp) center -4.23vw / 100% auto no-repeat;
@@ -54,16 +49,12 @@ body{background:#faf8f3;--plum:#76364e}
   .album a:hover img{transform:scale(1.045)}
 }
 @media(min-width:761px) and (max-width:1040px){
-  .section-navigation a,.date,.album-title span{font-size:14px}
-  .section-navigation-links{width:96%}
+  .date,.album-title span{font-size:14px}
   #story p,.pdf{font-size:14px}
   .story h1{margin-top:.85vw}
   .album-title h2{font-size:24px}
 }
 @media(max-width:760px){
-  .section-navigation,.section-navigation-links{height:96px}
-  .section-navigation-links{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:44px 44px;padding:4px 1vw;gap:0}
-  .section-navigation a{grid-column:auto;text-transform:none;font-size:clamp(12px,3.4vw,16px);line-height:1.15;padding:0 2px;height:44px}
   .conference{height:119vw;background-size:235% auto;background-position:52% -9.95vw}
   .story{height:71.8vw;padding:5vw 0 0 4.4vw;background:linear-gradient(90deg,#10271ff5,#0f211cc9 38%,transparent 58%)}
   .date{font-size:max(12px,3.1vw)}

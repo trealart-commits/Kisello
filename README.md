@@ -2,7 +2,7 @@
 
 Site for Kisello.PRO.
 
-Current state: temporary placeholder page with the saved garden-care image.
+GitHub Pages serves the client snapshot at / and a separate preview at /prototype/. Publish changes to prototype/ first. Update the root only after Alisa confirms approval from Nastya. Keep demo forms, draft notices and noindex in the preview only. The client site uses direct calls and MAX links.
 
 ## Local preview
 

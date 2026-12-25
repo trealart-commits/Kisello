@@ -162,18 +162,41 @@ html:has(.viewer[open]){overflow:hidden}
 }
 .stage::after{content:"";position:absolute;inset:81.74% 0 0 77%;background:#f5f2ec}
 @media(max-width:760px){
-  .conference-photos{grid-template-columns:1fr 1fr;gap:2px}
-  .scene{left:-51%;mask-image:none}
-  .stage::after{display:none}
-  .conference{display:flex;flex-direction:column;height:auto;padding-bottom:59vw}
-  .story{order:-1;padding:20px 5vw;height:auto;background:#203b30;text-shadow:none}
-  .story h1{margin:12px 0;line-height:1.16;text-wrap:balance}
+  .conference{
+    display:grid;grid-template-columns:minmax(0,1fr) 29vw;
+    grid-template-areas:"story story" "photos photos" "letter film";
+    height:auto;padding:0 0 4vw;align-items:center
+  }
+  .story{
+    grid-area:story;position:relative;padding:20px 5vw 22px;height:auto;text-shadow:none;
+    background:linear-gradient(90deg,#102c24fa,#102c24db 44%,#102c2466),url(assets/conference-hall.jpg) center 67%/cover;
+    border-bottom:3px solid #f5f2ec
+  }
+  .story h1{font-size:var(--text-xl);letter-spacing:-.025em;margin:12px 0;line-height:1.16;text-wrap:balance}
   .story h1 span{display:inline}
   .story h1 br{display:none}
-  #story p{width:auto;max-width:42ch}
-  .conference-photos{position:static;height:52vw}
-  .film{top:auto;bottom:2.5vw}
-  .letter{top:auto;bottom:9vw}
+  #story p{width:auto;max-width:77%;line-height:1.35;text-shadow:0 1px 4px #102c24}
+  .conference-photos{
+    grid-area:photos;display:block;position:relative;inset:auto;height:66.6667vw;
+    z-index:auto;isolation:isolate;filter:drop-shadow(0 3px 3px #3424131f)
+  }
+  .conference-photos>img,.stage::after{display:none}
+  .stage{height:100%;background:none;overflow:visible}
+  .scene{
+    inset:0;width:100%;height:100%;mask-image:none;
+    clip-path:polygon(0 0,100% 0,100% 81.74%,84.7% 81.74%,96.7% 92.5%,96% 93.1%,74% 93.3%,64% 93.8%,53% 93.3%,43% 94%,30% 93.5%,15% 93%,3.3% 92.8%,3.3% 92%,15.4% 81.74%,0 81.74%)
+  }
+  .film{position:static;grid-area:film;width:25vw;height:auto;aspect-ratio:9/16}
+  .letter{position:static;grid-area:letter;grid-template-columns:19vw auto;column-gap:3vw;margin:0 3vw 0 4vw;height:27vw}
+  .letter-title{font-size:var(--text-base)}
+}
+@media(max-width:365px){
+  .letter-title{font-size:var(--text-sm)}
+  .story h1{font-size:var(--text-lg)}
+}
+@media(min-width:500px) and (max-width:760px){
+  .story h1{font-size:var(--text-heading)}
+  .letter-title{font-size:var(--text-lg)}
 }
 @media(min-width:761px){
  .film{right:1.9vw;width:18vw;height:32vw;top:3.3vw}

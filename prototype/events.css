@@ -175,3 +175,12 @@ html:has(.viewer[open]){overflow:hidden}
   .film{top:auto;bottom:2.5vw}
   .letter{top:auto;bottom:9vw}
 }
+@media(min-width:761px){
+ .film{right:1.9vw;width:18vw;height:32vw;top:3.3vw}
+ .scene{left:-22.8%}
+ .stage{overflow:visible;clip-path:polygon(0 0,100% 0,100% 81.74%,56% 81.74%,61.5% 92.4%,61% 93%,49% 93.4%,38% 93%,25% 94%,14% 93.2%,5% 93%,0 92.5%,-9% 92.5%,-9% 92%,-.4% 81.74%,0 81.74%)}
+ .conference-photos{filter:drop-shadow(0 3px 3px #31231324)}
+ .letter{left:5vw;max-width:33vw}
+ .letter-title{text-wrap:balance}
+}
+@media(min-width:761px) and (max-width:1410px){.letter-title{max-width:10em}}

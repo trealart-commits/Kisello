@@ -194,3 +194,22 @@ html{scroll-padding-top:82px}
   .hero-slideshow-controls{bottom:130px}
   .hero-copy{padding-bottom:174px}
 }
+
+/* Сад остаётся виден под заголовком и кнопками. */
+.preview-label{padding:3px 8px}
+.hero{min-height:520px;align-items:flex-start}
+.hero-copy{margin:0 auto;padding-block:clamp(28px,7svh,76px) 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-call{background:#173627e6;border-color:#ffffffbf}
+.hero-call:hover{background:#162e24}
+.garden-heading{margin:48px 0 24px;font-size:var(--text-heading)}
+.single-photo .project-photo-pair{display:block}
+.single-photo .project-photo-pair img{width:100%;max-height:70svh}
+.single-photo .comparison-description{display:none}
+@media(max-width:600px){
+  .hero-copy{padding:clamp(18px,4svh,42px) 20px 0}
+  .hero-actions{gap:8px}
+  .hero-actions .button{padding:10px 12px;font-size:var(--text-sm)}
+  .hero-slideshow-controls{bottom:108px}
+  .garden-heading{margin:32px 0 16px}
+}

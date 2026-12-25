@@ -1,13 +1,13 @@
 body{background:#faf8f3}
 main,.viewer{--plum:#76364e}
-/* The plate has 65px of sky margin and a stage edge at y=535 on a 1536px canvas. */
+
 .conference{
-  position:relative;height:41.34vw;background:#f5f2ec url(assets/album/stage.webp) center -4.23vw / 100% auto no-repeat;
+  position:relative;height:41.34vw;background:#f5f2ec;
   isolation:isolate;overflow:hidden
 }
 .story{
   padding:2.9vw 0 0 4.9vw;color:#faf8ef;text-shadow:0 1px 5px #07161166;
-  height:30.6vw;background:linear-gradient(90deg,#0b211c55 0%,#0b1b18a1 26%,#12231d66 34%,transparent 48%)
+  height:30.6vw;background:linear-gradient(90deg,#0b211ce6,#0b211cb3 24%,transparent 46%)
 }
 .date{display:flex;align-items:center;gap:.32em;font-size:var(--text-base);font-weight:500;margin-left:-.35vw}
 .date::before{content:"";width:3.6vw;height:1px;background:currentColor;margin-right:1.3vw}
@@ -64,7 +64,7 @@ main,.viewer{--plum:#76364e}
   .letter-title{font-size:var(--text-base)}
 }
 @media(max-width:760px){
-  .conference{height:119vw;background-size:235% auto;background-position:52% -9.95vw}
+  .conference{height:119vw;}
   .story{height:71.8vw;padding:5vw 0 0 4.4vw;background:linear-gradient(90deg,#10271ff5,#0f211cc9 38%,transparent 58%)}
   .date{font-size:var(--text-xs)}
   .date::before{width:8vw}
@@ -143,4 +143,29 @@ html:has(.viewer[open]){overflow:hidden}
   .announcement{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"heading" "poster" "copy";width:92%}
   .announcement h2{font-size:var(--text-xl)}
   .poster{max-width:460px;justify-self:center}
+}
+
+.conference-photos{
+  position:absolute;inset:0 0 auto;z-index:-1;
+  display:grid;grid-template-columns:45fr 35fr;gap:4px;
+  height:30.6vw;width:80%;
+}
+.conference-photos img{width:100%;height:100%;min-height:0;object-fit:cover}
+.conference-photos{grid-template-rows:100%}
+.conference-photos img:last-child{object-position:center 36%}
+@media(max-width:760px){
+  .conference-photos{height:71.8vw;width:100%;grid-template-columns:1fr 1fr;gap:2px}
+  .conference-photos img:last-child{object-position:30% center}
+  .story{background:linear-gradient(90deg,#10271fe6,#10271fc4 42%,transparent 50%)}
+}
+@media(max-width:760px){
+  .conference{display:flex;flex-direction:column;height:auto;padding-bottom:48vw}
+  .story{order:-1;padding:20px 5vw;height:auto;background:#203b30;text-shadow:none}
+  .story h1{margin:12px 0;line-height:1.16;text-wrap:balance}
+  .story h1 span{display:inline}
+  .story h1 br{display:none}
+  #story p{width:auto;max-width:42ch}
+  .conference-photos{position:static;height:52vw}
+  .film{top:auto;bottom:2.5vw}
+  .letter{top:auto;bottom:9vw}
 }

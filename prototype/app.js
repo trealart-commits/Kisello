@@ -6,6 +6,7 @@ document.querySelectorAll('a[href="#quick-request"]').forEach(link=>{
   link.addEventListener('click',event=>{
     event.preventDefault();
     quickDialog.showModal();
+    window.kiselloMetrics?.reach('request_open');
   });
 });
 document.getElementById('quick-request-close').addEventListener('click',()=>quickDialog.close());
@@ -48,14 +49,7 @@ function updateHeroPlayback(){
   heroToggle.setAttribute('aria-label',heroPaused?'Продолжить смену фотографий':'Приостановить смену фотографий');
   heroToggle.title=heroToggle.getAttribute('aria-label');
   heroToggle.firstElementChild.textContent=heroPaused?'▶':'Ⅱ';
-  const current=heroSlides[heroIndex];
-  const playing=!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden;
-  if(current instanceof HTMLVideoElement){
-    if(!playing){current.pause();return;}
-    current.play().catch(()=>{
-      if(current===heroSlides[heroIndex]&&!heroPaused&&!heroInteracting&&heroVisible&&!document.hidden)advanceHero();
-    });
-  }else if(playing)heroTimer=setInterval(advanceHero,6000);
+  if(!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden)heroTimer=setInterval(advanceHero,6000);
 }
 async function setHeroSlide(index){
   const request=++heroTransition;
@@ -64,23 +58,15 @@ async function setHeroSlide(index){
     try{await next.decode();}catch{return;}
   }
   if(request!==heroTransition)return;
-  const previous=heroSlides[heroIndex];
-  if(previous!==next&&previous instanceof HTMLVideoElement){previous.pause();previous.currentTime=0;}
   heroIndex=index;
   heroSlides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
   hero.querySelectorAll('[data-hero-slide]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   updateHeroPlayback();
 }
-heroSlides.filter(slide=>slide instanceof HTMLVideoElement).forEach(video=>{
-  video.muted=true;
-  video.playsInline=true;
-  video.addEventListener('ended',()=>{if(video===heroSlides[heroIndex]&&!heroPaused)advanceHero();});
-});
 heroControls.hidden=false;
 hero.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>{
   const index=Number(button.dataset.heroSlide);
-  heroPaused=!(heroSlides[index] instanceof HTMLVideoElement);
-  if(!heroPaused)heroInteracting=false;
+  heroPaused=true;
   setHeroSlide(index);
 }));
 heroToggle.addEventListener('click',()=>{heroPaused=!heroPaused;updateHeroPlayback();});
@@ -116,11 +102,11 @@ function setSeason(key, focus = false) {
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>setSeason(tab.dataset.season));tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%4;if(e.key==='ArrowLeft')next=(i+3)%4;if(e.key==='Home')next=0;if(e.key==='End')next=3;if(next!==undefined){e.preventDefault();setSeason(tabs[next].dataset.season,true);}});});
 const calendarMonth=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Moscow',month:'numeric'}).format(new Date()));
 setSeason(['winter','spring','summer','autumn'][Math.floor(calendarMonth/3)%4]);
-const services=['Консультация','День садовника','Обрезка деревьев и кустарников','Обрезка хвойных и ниваки','Комплексный уход','Обновление сада','Посадки и подбор растений','Обработки и лечение растений','Спил и расчистка','Автополив и благоустройство','Другая задача'];
+const services=['Консультация','День садовника','Обрезка деревьев и кустарников','Обрезка хвойных и ниваки','Комплексный уход','Обновление сада','Посадки и подбор растений','Обработки и лечение растений','Расчистка участка','Автополив и благоустройство','Другая задача'];
 const choices=document.getElementById('service-choices');const form=document.getElementById('request-form');
 services.forEach(service=>{const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.name='service';input.value=service;label.append(input,document.createTextNode(service));choices.append(label);});
 function selectedServices(){return [...form.querySelectorAll('[name=service]:checked')].map(el=>el.value);}
-function updateConditional(){document.getElementById('tree-fields').hidden=!selectedServices().some(s=>/Обрезка|Спил|День садовника|Комплексный/.test(s));document.getElementById('date-field').hidden=form.elements.timing.value!=='Есть конкретная дата';document.getElementById('telegram-field').hidden=form.elements.contact.value!=='Telegram';if(selectedServices().length)document.getElementById('service-error').hidden=true;}
+function updateConditional(){document.getElementById('tree-fields').hidden=!selectedServices().some(s=>/Обрезка|Расчистка|День садовника|Комплексный/.test(s));document.getElementById('date-field').hidden=form.elements.timing.value!=='Есть конкретная дата';document.getElementById('telegram-field').hidden=form.elements.contact.value!=='Telegram';if(selectedServices().length)document.getElementById('service-error').hidden=true;}
 form.addEventListener('change',updateConditional);
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const input=[...form.querySelectorAll('[name=service]')].find(el=>el.value===link.dataset.service);if(input)input.checked=true;updateConditional();}));
 const dateInput=form.elements.date;const now=new Date();dateInput.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');

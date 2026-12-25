@@ -147,19 +147,25 @@ html:has(.viewer[open]){overflow:hidden}
 
 .conference-photos{
   position:absolute;inset:0 0 auto;z-index:-1;
-  display:grid;grid-template-columns:45fr 35fr;gap:4px;
-  height:30.6vw;width:80%;
+  display:grid;grid-template:100% / 45fr 55fr;gap:4px;
+  height:30.6vw;width:100%
 }
 .conference-photos img{width:100%;height:100%;min-height:0;object-fit:cover}
-.conference-photos{grid-template-rows:100%}
-.conference-photos img:last-child{object-position:center 36%}
-@media(max-width:760px){
-  .conference-photos{height:71.8vw;width:100%;grid-template-columns:1fr 1fr;gap:2px}
-  .conference-photos img:last-child{object-position:30% center}
-  .story{background:linear-gradient(90deg,#10271fe6,#10271fc4 42%,transparent 50%)}
+/* The floor line sits at 81.74% of the scene. The cloth extends below it. */
+.stage{position:relative;overflow:hidden;height:122.34%;background:url(assets/conference-stage.jpg) right top / auto 106.5% no-repeat}
+.scene{position:absolute;height:100%;aspect-ratio:3/2;left:-24.5%;mask-image:linear-gradient(to right,black 83%,transparent 99%)}
+.scene img{object-fit:fill}
+.scene::after{
+  content:"";position:absolute;inset:49.12% 0 0;
+  background:url(assets/conference-cloth.jpg) center / 100% 100% no-repeat;
+  mask-image:linear-gradient(transparent 27%,black 40%)
 }
+.stage::after{content:"";position:absolute;inset:81.74% 0 0 77%;background:#f5f2ec}
 @media(max-width:760px){
-  .conference{display:flex;flex-direction:column;height:auto;padding-bottom:48vw}
+  .conference-photos{grid-template-columns:1fr 1fr;gap:2px}
+  .scene{left:-51%;mask-image:none}
+  .stage::after{display:none}
+  .conference{display:flex;flex-direction:column;height:auto;padding-bottom:59vw}
   .story{order:-1;padding:20px 5vw;height:auto;background:#203b30;text-shadow:none}
   .story h1{margin:12px 0;line-height:1.16;text-wrap:balance}
   .story h1 span{display:inline}

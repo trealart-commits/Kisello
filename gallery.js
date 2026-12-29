@@ -24,7 +24,7 @@ grid.querySelectorAll('.project').forEach(project=>{
     }
     const badge=document.createElement('span');
     badge.className='collage-badge';
-    badge.textContent='До / После';
+    badge.textContent=pair.dataset.badge||'До / После';
     const caption=document.createElement('span');
     caption.className='collage-caption';
     caption.textContent=label;
@@ -34,6 +34,7 @@ grid.querySelectorAll('.project').forEach(project=>{
       dialog.querySelector('h2').textContent=label;
       dialog.querySelector('.comparison-description').textContent=label===title?description:title+' · '+description;
       comparison.replaceChildren(...Array.from(pair.children,node=>node.cloneNode(true)));
+      dialog.classList.remove("single-photo");
       dialog.showModal();
     });
     collage.append(tile);
@@ -48,4 +49,19 @@ dialog.addEventListener('click',event=>{
   if(event.target!==dialog)return;
   const {left,right,top,bottom}=dialog.getBoundingClientRect();
   if(event.clientX<left||event.clientX>right||event.clientY<top||event.clientY>bottom)dialog.close();
+});
+
+document.querySelectorAll('.garden-photos a').forEach(link=>{
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const photo=link.querySelector('img').cloneNode();
+    photo.loading='eager';
+    dialog.classList.add('single-photo');
+    dialog.querySelector('h2').textContent=photo.alt;
+    dialog.querySelector('.comparison-description').textContent='';
+    comparison.replaceChildren(photo);
+    dialog.showModal();
+  });
 });

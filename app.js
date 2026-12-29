@@ -15,14 +15,7 @@ function updateHeroPlayback(){
   heroToggle.setAttribute('aria-label',heroPaused?'Продолжить смену фотографий':'Приостановить смену фотографий');
   heroToggle.title=heroToggle.getAttribute('aria-label');
   heroToggle.firstElementChild.textContent=heroPaused?'▶':'Ⅱ';
-  const current=heroSlides[heroIndex];
-  const playing=!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden;
-  if(current instanceof HTMLVideoElement){
-    if(!playing){current.pause();return;}
-    current.play().catch(()=>{
-      if(current===heroSlides[heroIndex]&&!heroPaused&&!heroInteracting&&heroVisible&&!document.hidden)advanceHero();
-    });
-  }else if(playing)heroTimer=setInterval(advanceHero,6000);
+  if(!heroPaused&&heroVisible&&!heroInteracting&&!document.hidden)heroTimer=setInterval(advanceHero,6000);
 }
 async function setHeroSlide(index){
   const request=++heroTransition;
@@ -31,23 +24,15 @@ async function setHeroSlide(index){
     try{await next.decode();}catch{return;}
   }
   if(request!==heroTransition)return;
-  const previous=heroSlides[heroIndex];
-  if(previous!==next&&previous instanceof HTMLVideoElement){previous.pause();previous.currentTime=0;}
   heroIndex=index;
   heroSlides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
   hero.querySelectorAll('[data-hero-slide]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   updateHeroPlayback();
 }
-heroSlides.filter(slide=>slide instanceof HTMLVideoElement).forEach(video=>{
-  video.muted=true;
-  video.playsInline=true;
-  video.addEventListener('ended',()=>{if(video===heroSlides[heroIndex]&&!heroPaused)advanceHero();});
-});
 heroControls.hidden=false;
 hero.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>{
   const index=Number(button.dataset.heroSlide);
-  heroPaused=!(heroSlides[index] instanceof HTMLVideoElement);
-  if(!heroPaused)heroInteracting=false;
+  heroPaused=true;
   setHeroSlide(index);
 }));
 heroToggle.addEventListener('click',()=>{heroPaused=!heroPaused;updateHeroPlayback();});

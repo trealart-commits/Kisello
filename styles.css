@@ -197,3 +197,16 @@ html{scroll-padding-top:82px}
 
 .request-band h2+p{max-width:54ch}
 .contact-actions{display:flex;gap:20px 32px;align-items:center;flex-wrap:wrap;margin-top:28px}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-call{background:#173627e6;border-color:#ffffffbf}
+.hero-call:hover{background:#162e24}
+@media(max-width:600px){
+  .hero-actions{gap:8px}
+  .hero-actions .button{padding:10px 12px;font-size:var(--text-sm)}
+}
+.send-status{font-size:var(--text-sm);margin:14px 0 0}
+.send-status:empty{display:none}
+.send-status[data-state=error]{color:#8b2633}
+.submit-button:disabled{opacity:.6;cursor:not-allowed}
+.quick-request{max-height:90svh;overflow:auto}

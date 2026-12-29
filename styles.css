@@ -44,6 +44,8 @@
 .compare-controls button{min-height:44px;padding:6px 12px;color:var(--plum);background:white;border:1px solid var(--line);border-radius:3px}
 @media(max-width:680px){.project-grid,.project-details{grid-template-columns:1fr}.project-featured>img{aspect-ratio:4/3}.about-team-photo{aspect-ratio:4/3}}
 
+.workshop-name{max-width:36ch;text-wrap:balance}
+@media(max-width:600px){.workshop-name{font-size:var(--text-xl)}}
 .about-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .about-team .about-team-photo{aspect-ratio:3/4}
 .about-team-photo-dima{object-position:42% 20%}

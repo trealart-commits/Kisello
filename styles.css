@@ -216,3 +216,9 @@ html{scroll-padding-top:82px}
   .hero-slideshow-controls{bottom:108px}
   .garden-heading{margin:32px 0 16px}
 }
+
+.send-status{font-size:var(--text-sm);margin:14px 0 0}
+.send-status:empty{display:none}
+.send-status[data-state=error]{color:#8b2633}
+.submit-button:disabled{opacity:.6;cursor:not-allowed}
+.quick-request{max-height:90svh;overflow:auto}

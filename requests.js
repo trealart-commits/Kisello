@@ -40,6 +40,14 @@
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', event => {
       event.preventDefault();
+      if (dialog.dataset.sending) { dialog.showModal(); return; }
+      let source = link.dataset.callback;
+      if (source === 'season') {
+        const tab = document.querySelector('[data-season][aria-selected="true"]');
+        if (tab) source += '-' + tab.dataset.season;
+      }
+      quick.dataset.source = source;
+      quick.dispatchEvent(new CustomEvent('sourcechange'));
       dialog.showModal();
       window.kiselloMetrics?.reach('request_open');
     });
@@ -50,18 +58,6 @@
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  document.querySelectorAll('a[href="#request"]:not([data-callback])').forEach(link => {
-    link.addEventListener('click', () => {
-      const match = [...choices.querySelectorAll('input')].find(input => input.value === link.dataset.service);
-      if (match && !match.disabled) {
-        match.checked = true;
-        match.dispatchEvent(new Event('input',{bubbles:true}));
-        update();
-      }
-      window.kiselloMetrics?.reach('request_open');
-    });
-  });
-
   const files = [];
   const fileList = document.getElementById('file-list');
   const fileError = document.getElementById('file-error');
@@ -126,7 +122,15 @@
     const button = current.querySelector('[type=submit]');
     const phone = current.elements.phone;
     const name = current.elements.namedItem('name');
-    let requestId, enabled = false, busy = false;
+    let requestId, lastSource, enabled = false, busy = false;
+    current.addEventListener('sourcechange', () => {
+      if (busy) return;
+      if (current.dataset.source !== lastSource) requestId = null;
+      if (enabled) {
+        status.textContent = '';
+        delete status.dataset.state;
+      }
+    });
     ready.then(ok => {
       enabled = ok;
       button.disabled = !ok;
@@ -152,10 +156,15 @@
       if (!name.value.trim()) name.setCustomValidity('Введите имя.');
       if (!current.reportValidity()) return;
       busy = true;
+      if (current === quick) dialog.dataset.sending = 'true';
       requestId ||= crypto.randomUUID();
       const body = new FormData(current);
       body.set('id',requestId);
       body.set('kind',current === quick ? 'callback' : 'estimate');
+      if (current === quick) {
+        lastSource = current.dataset.source;
+        body.set('source',current.dataset.source);
+      }
       const services = body.getAll('service');
       body.delete('service');
       services.forEach(value => body.append('service[]',value));
@@ -183,6 +192,7 @@
       } finally {
         active.forEach(input => {input.disabled = false;});
         busy = false;
+        if (current === quick) delete dialog.dataset.sending;
       }
       if (!delivered) return;
       current.reset();
